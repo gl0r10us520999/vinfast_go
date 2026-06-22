@@ -1,0 +1,81 @@
+{{define "header"}}
+<header class="header">
+    <div class="container header-container">
+        <a href="/" class="logo">
+            <img src="{{.Settings.LogoURL}}" alt="{{.Settings.SiteName}}">
+        </a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            ☰
+        </button>
+        <nav class="desktop-nav">
+            <a href="/">Trang chủ</a>
+            <div class="dropdown">
+                <button class="dropdown-btn">
+                    Ô tô VinFast
+                </button>
+                <div class="dropdown-menu">
+                    {{ range .PassengerCars }}
+                    <a href="/{{ .Slug }}">
+                        {{ .Name }}
+                    </a>
+                    {{ end }}
+                </div>
+            </div>
+            <div class="dropdown">
+                <button class="dropdown-btn">
+                    Xe dịch vụ
+                </button>
+                <div class="dropdown-menu">
+                    {{ range .ServiceCars }}
+                    <a href="/{{ .Slug }}">
+                        {{ .Name }}
+                    </a>
+                    {{ end }}
+                </div>
+            </div>
+            <a href="/bang-gia">
+                Bảng giá
+            </a>
+            <a href="/tin-tuc">
+                Tin tức
+            </a>
+        </nav>
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="/">Trang chủ</a>
+            <div class="mobile-dropdown">
+                <button class="mobile-dropdown-btn">
+                    Ô tô VinFast
+                </button>
+                <div class="mobile-dropdown-content">
+                    {{ range .PassengerCars }}
+                    <a href="/{{ .Slug }}">
+                        {{ .Name }}
+                    </a>
+                    {{ end }}
+                </div>
+            </div>
+            <div class="mobile-dropdown">
+                <button class="mobile-dropdown-btn">
+                    Xe dịch vụ
+                </button>
+                <div class="mobile-dropdown-content">
+                    {{ range .ServiceCars }}
+                    <a href="/{{ .Slug }}">
+                        {{ .Name }}
+                    </a>
+                    {{ end }}
+                </div>
+            </div>
+            <a href="/bang-gia-xe">
+                Bảng giá
+            </a>
+            <a href="/tin-tuc">
+                Tin tức
+            </a>
+        </div>
+        <button id="openPopup" class="btn-primary" data-open-popup>
+            Báo giá lăn bánh
+        </button>
+    </div>
+</header>
+{{end}}

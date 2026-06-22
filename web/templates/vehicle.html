@@ -1,0 +1,143 @@
+{{define "content"}}
+<section class="vehicle-hero">
+    <div class="container">
+        <div class="vehicle-hero-grid">
+            <div class="vehicle-image">
+                <img src="{{ .Car.HeroImage }}" alt="{{ .Car.Name }}">
+            </div>
+            <div class="vehicle-info">
+                <h1>
+                    {{ .Car.Name }}
+                </h1>
+                <p class="vehicle-short">
+                    {{ .Car.ShortDescription }}
+                </p>
+                <div class="vehicle-badges">
+                    <span class="badge">
+                        ⚡ Xe điện thông minh
+                    </span>
+                    <span class="badge">
+                        🛡 Bảo hành chính hãng
+                    </span>
+                    <span class="badge">
+                        🔋 Pin chính hãng VinFast
+                    </span>
+                </div>
+                <div class="vehicle-price">
+                    Giá từ:
+                    <strong>
+                        {{.Car.FormattedPrice}}
+                    </strong>
+                </div>
+                <div class="vehicle-actions">
+                    <button class="btn-primary open-popup" data-car="{{.Car.Name}}">
+                        Nhận báo giá lăn bánh
+                    </button>
+                    <button class="btn-secondary open-popup" data-car="{{.Car.Name}}">
+                        Đăng ký lái thử
+                    </button>
+                    <a href="tel:{{.Settings.Phone}}" class="btn-hotline">
+                        Hotline
+                        <strong>{{.Settings.Phone}}</strong>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="vehicle-specs">
+    <div class="container">
+        <h2>
+            Thông số nổi bật
+        </h2>
+        <div class="spec-grid">
+            <div class="spec-card">
+                <span>Tầm hoạt động</span>
+                <strong>
+                    {{ .Car.RangeKM }}
+                </strong>
+            </div>
+            <div class="spec-card">
+                <span>Công suất</span>
+                <strong>
+                    {{ .Car.PowerHP }}
+                </strong>
+            </div>
+            <div class="spec-card">
+                <span>Số chỗ ngồi</span>
+                <strong>
+                    {{ .Car.Seats }}
+                </strong>
+            </div>
+            <div class="spec-card">
+                <span>Loại Pin</span>
+                <strong>
+                    {{ .Car.BatteryType }}
+                </strong>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="vehicle-highlights-section">
+    <div class="container">
+        <h2>
+            Vì sao chọn {{.Car.Name}}
+        </h2>
+        <div class="highlight-grid">
+            {{range .Car.Highlights}}
+            <div class="highlight-card">
+                <div class="highlight-icon">
+                    {{.Icon}}
+                </div>
+                <h3>
+                    {{.Title}}
+                </h3>
+                <p>
+                    {{.Description}}
+                </p>
+            </div>
+            {{end}}
+        </div>
+    </div>
+</section>
+<section class="vehicle-content">
+    <div class="container">
+        <h2>
+            Giới thiệu
+        </h2>
+        <p>
+            {{ .Car.Content }}
+        </p>
+    </div>
+</section>
+<section class="related-vehicles">
+    <div class="container">
+        <h2>
+            Xe liên quan
+        </h2>
+        <div class="related-grid">
+            {{ range .Cars }}
+            {{ if ne .Slug $.Car.Slug }}
+            <a href="/xe/{{ .Slug }}" class="related-card">
+                <img src="{{ .HeroImage }}" alt="{{ .Name }}">
+                <h3>
+                    {{ .Name }}
+                </h3>
+                <p>
+                    Giá từ: {{ .FormattedPrice }}
+                </p>
+            </a>
+            {{ end }}
+            {{ end }}
+        </div>
+    </div>
+</section>
+<div class="mobile-sticky-cta">
+    <button data-open-popup class="mobile-quote-btn">
+        Nhận báo giá
+    </button>
+    <a href="tel:{{.Settings.Phone}}" class="mobile-call-btn">
+        Gọi ngay
+    </a>
+</div>
+{{end}}

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VinFast Tố Hữu - Admin Dashboard</title>
+  <link rel="stylesheet" href="/admin/assets/css/admin.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="/assets/images/logo.jpg" alt="VinFast Logo" class="brand-logo" />
+      <div>
+        <h1>Admin Dashboard</h1>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <a href="/admin/settings" class="settings-btn">
+        Cấu hình website
+      </a>
+      <button id="logoutBtn" class="logout-btn">
+        Đăng xuất
+      </button>
+    </div>
+  </header>
+  <main class="container">
+    <div class="stats-grid">
+      <div class="stats-grid">
+        <div class="stats-card">
+          <h3>Tổng Leads</h3>
+          <p id="totalLeads">0</p>
+        </div>
+        <div class="stats-card">
+          <h3>Hôm Nay</h3>
+          <p id="todayLeads">0</p>
+        </div>
+        <div class="stats-card">
+          <h3>Tuần Này</h3>
+          <p id="weekLeads">0</p>
+        </div>
+        <div class="stats-card">
+          <h3>Tháng Này</h3>
+          <p id="monthLeads">0</p>
+        </div>
+      </div>
+    </div>
+    <div class="dashboard-section">
+      <h3>Lead mới nhất</h3>
+      <div id="recentLeads"></div>
+    </div>
+    <div class="dashboard-section">
+      <h3>Leads theo mẫu xe</h3>
+      <div id="modelStats"></div>
+    </div>
+    <div class="dashboard-section">
+      <h3>Phân bố Leads theo mẫu xe</h3>
+      <canvas id="modelChart"></canvas>
+    </div>
+    <div class="dashboard-section">
+      <h3>Leads 7 ngày gần nhất</h3>
+      <canvas id="leadChart"></canvas>
+    </div>
+    <div class="toolbar">
+      <input id="searchInput" type="text" placeholder="Tìm kiếm tên, số điện thoại..." />
+      <button id="exportBtn">Xuất Excel</button>
+    </div>
+    <div class="table-wrapper">
+      <table class="leads-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Họ Tên</th>
+            <th>Số Điện Thoại</th>
+            <th>Email</th>
+            <th>Dòng Xe</th>
+            <th>Ngày Tạo</th>
+            <th>Hành Động</th>
+          </tr>
+        </thead>
+        <tbody id="leadsTableBody"></tbody>
+      </table>
+    </div>
+    <div class="pagination">
+      <button id="prevPageBtn" class="page-btn">← Trước</button>
+      <span class="page-info">
+        <span id="currentPage">1</span>
+        /
+        <span id="totalPages">1</span>
+      </span>
+      <button id="nextPageBtn" class="page-btn">Sau →</button>
+    </div>
+  </main>
+  <div id="leadModal" class="modal">
+    <div class="modal-content">
+      <span id="closeModal">&times;</span>
+      <h2>Chi tiết khách hàng</h2>
+      <div id="leadDetail"></div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="/admin/assets/js/chart.js"></script>
+  <script src="/admin/assets/js/dashboard.js"></script>
+  <script src="/admin/assets/js/modal.js"></script>
+  <script src="/admin/assets/js/leads.js"></script>
+  <script src="/admin/assets/js/pagination.js"></script>
+  <script src="/admin/assets/js/auth.js"></script>
+  <script src="/admin/assets/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+{{define "popup"}}
+<div id="leadPopup" class="popup-overlay">
+  <div class="popup-container">
+    <button class="popup-close" id="closePopup">
+      ×
+    </button>
+    <div class="popup-left">
+      <img src="/assets/images/popup-banner.jpg" alt="VinFast">
+    </div>
+    <div class="popup-right">
+      <h2>
+        BÁO GIÁ LĂN BÁNH
+      </h2>
+      <p>
+        Đăng ký nhận báo giá và lái thử
+      </p>
+      <form id="leadForm">
+        <input type="text" name="full_name" placeholder="Họ và tên" required>
+        <input type="tel" name="phone" placeholder="Số điện thoại" required>
+        <input type="email" name="email" placeholder="Email">
+        <select name="car_model">
+          <option value="">
+            Chọn xe
+          </option>
+          {{ range .Cars }}
+          <option value="{{ .Name }}">
+            {{ .Name }}
+          </option>
+          {{ end }}
+        </select>
+        <button type="submit" class="popup-submit">
+          NHẬN BÁO GIÁ
+        </button>
+      </form>
+      <div id="leadSuccess" class="lead-success">
+        <div class="success-icon">
+          ✓
+        </div>
+        <h3>
+          Đăng ký thành công
+        </h3>
+        <p>
+          Chúng tôi sẽ liên hệ với bạn trong ít phút.
+        </p>
+        <button id="successClose" class="btn-primary">
+          Đóng
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+{{end}}

@@ -1,0 +1,227 @@
+{{define "content"}}
+<section class="hero-slider">
+  <div class="slide active">
+    <img src="/assets/images/slider-1.jpg" alt="">
+  </div>
+  <div class="slide">
+    <img src="/assets/images/slider-2.jpg" alt="">
+  </div>
+  <div class="slide">
+    <img src="/assets/images/slider-3.jpg" alt="">
+  </div>
+  <div class="slide">
+    <img src="/assets/images/slider-4.jpg" alt="">
+  </div>
+  <button class="slider-prev">
+    ❮
+  </button>
+  <button class="slider-next">
+    ❯
+  </button>
+  <div class="slider-dots">
+    <span class="dot active"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+  </div>
+</section>
+<section class="why-vinfast">
+  <div class="container">
+    <div class="section-heading">
+      <span>
+        VINFAST
+      </span>
+      <h2>
+        Vì sao khách hàng lựa chọn VinFast
+      </h2>
+      <p>
+        Hệ sinh thái xe điện toàn diện cùng chính sách hậu mãi hàng đầu Việt Nam.
+      </p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">
+          <i class="fas fa-shield-alt"></i>
+        </div>
+        <h3>
+          Bảo hành
+        </h3>
+        <p>
+          Chính sách bảo hành dài hạn 7 năm cho xe và 8 năm cho pin.
+        </p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <i class="fas fa-bolt"></i>
+        </div>
+        <h3>
+          Hệ thống sạc toàn quốc
+        </h3>
+        <p>
+          Mạng lưới trạm sạc phủ rộng khắp Việt Nam.
+        </p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <i class="fas fa-car-side"></i>
+        </div>
+        <h3>
+          Công nghệ hiện đại
+        </h3>
+        <p>
+          ADAS, OTA và nhiều công nghệ thông minh.
+        </p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <i class="fas fa-headset"></i>
+        </div>
+        <h3>
+          Hỗ trợ 24/7
+        </h3>
+        <p>
+          Đội ngũ chăm sóc khách hàng luôn đồng hành.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="vehicle-section">
+  <h2>
+    XE Ô TÔ ĐIỆN VINFAST
+  </h2>
+  <div class="vehicle-grid">
+    {{ range .PassengerCars }}
+    <div class="vehicle-card">
+      <a href="/{{ .Slug}}">
+        <img src="{{ .HeroImage }}" alt="{{ .Name }}">
+        <div class="vehicle-card-body">
+          <h3>{{ .Name }}</h3>
+          <p>
+            Giá từ: {{ .FormattedPrice }}
+          </p>
+          <div class="vehicle-actions">
+            <button class="btn-primary open-lead-popup" data-car="{{.Name}}">
+              Báo giá lăn bánh
+            </button>
+            <a href="/{{.Slug}}" class="btn-outline">
+              Lái thử xe
+            </a>
+          </div>
+        </div>
+      </a>
+    </div>
+    {{ end }}
+  </div>
+</section>
+<section class="vehicle-section">
+  <h2>
+    XE DỊCH VỤ VINFAST
+  </h2>
+
+  <div class="vehicle-grid">
+
+    {{ range .ServiceCars }}
+
+    <div class="vehicle-card">
+      <a href="/{{ .Slug }}">
+        <img src="{{ .HeroImage }}" alt="{{ .Name }}">
+
+        <div class="vehicle-card-body">
+          <h3>{{ .Name }}</h3>
+
+          <p>
+            Giá từ: {{ .FormattedPrice }}
+          </p>
+
+          <div class="vehicle-actions">
+            <button class="btn-primary open-lead-popup" data-car="{{ .Name }}">
+              Báo giá lăn bánh
+            </button>
+
+            <a href="/{{ .Slug }}" class="btn-outline">
+              Lái thử xe
+            </a>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    {{ end }}
+
+  </div>
+</section>
+<section class="test-drive">
+  <div class="container">
+    <div class="test-drive-content">
+      <h2>
+        Đăng ký lái thử VinFast
+      </h2>
+      <p>
+        Trải nghiệm công nghệ xe điện thế hệ mới cùng nhiều ưu đãi hấp dẫn.
+      </p>
+      <button class="btn-primary btn-large" data-open-popup>
+        Đăng ký ngay
+      </button>
+    </div>
+  </div>
+</section>
+<section class="promotion">
+  <div class="container">
+    <div class="section-heading">
+      <span>ƯU ĐÃI</span>
+      <h2>
+        Chương trình khuyến mãi
+      </h2>
+    </div>
+    <div class="promotion-card">
+      <img src="/assets/images/banner-vinfast-250721-t01.jpg" alt="Promotion">
+    </div>
+  </div>
+</section>
+<section class="news-preview">
+  <div class="container">
+    <div class="section-heading">
+      <span>TIN TỨC</span>
+      <h2>
+        Tin tức VinFast
+      </h2>
+    </div>
+    <div class="news-grid">
+      <article class="news-card">
+        <img src="/assets/images/vinfast-vf-8-260521-tskt03b.jpg">
+        <div class="news-body">
+          <h3>
+            VinFast VF 8 2026 chính thức ra mắt
+          </h3>
+          <a href="#">
+            Xem thêm →
+          </a>
+        </div>
+      </article>
+      <article class="news-card">
+        <img src="/assets/images/pin-sac-05.jpg">
+        <div class="news-body">
+          <h3>
+            Chính sách pin mới nhất
+          </h3>
+          <a href="#">
+            Xem thêm →
+          </a>
+        </div>
+      </article>
+      <article class="news-card">
+        <img src="/assets/images/vinfast-ec-van-250529-pt01.jpg">
+        <div class="news-body">
+          <h3>
+            Ưu đãi khách hàng tháng này
+          </h3>
+          <a href="#">
+            Xem thêm →
+          </a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+{{end}}

@@ -1,0 +1,111 @@
+{{define "footer"}}
+<section class="footer-cta">
+    <div class="container footer-cta-wrap">
+        <div>
+            <h2>KHUYẾN MÃI VÀ ƯU ĐÃI</h2>
+            <p>
+                Quà tặng dành cho khách hàng gửi yêu cầu báo giá Online.
+            </p>
+            <em>
+                Quý khách vui lòng liên hệ hotline tư vấn để nhận thông tin ưu đãi.
+            </em>
+        </div>
+        <a href="tel:{{.Settings.Phone}}" class="cta-hotline">
+            Hotline: {{.Settings.Phone}}
+        </a>
+    </div>
+</section>
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <h3>
+                    <a href="/">
+                        {{.Settings.SiteName}}
+                    </a>
+                </h3>
+                <p>
+                    Showroom Ô Tô VinFast
+                </p>
+                <p>
+                    {{.Settings.Address}}
+                </p>
+            </div>
+            <div>
+                <h3>
+                    HỖ TRỢ KHÁCH HÀNG
+                </h3>
+                <p>
+                    Hotline:
+                    {{.Settings.Phone}}
+                </p>
+                <p>
+                    Email:
+                    {{.Settings.Email}}
+                </p>
+            </div>
+            <div class="footer-col">
+                <h3>FOLLOW</h3>
+                <div class="footer-social">
+                    <a href="{{.Settings.Facebook}}" target="_blank">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="tel: {{.Settings.Phone}}">
+                        <i class="fas fa-phone-alt"></i>
+                    </a>
+                    <a href="https://www.youtube.com/@H%C3%A8B%C3%A1nSung" target="_blank">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                    <a href="https://www.tiktok.com/@hebansung?_r=1&_t=ZS-97KZvFTKxGs" target="_blank">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-desc">
+            Website này không phải là Website chính thức của Vinfast mà Website này được vận hành bởi Nguyễn Đắc Hùng,
+            Chuyên viên tư vấn bán hàng tại Showroom ô tô {{ .Settings.SiteName }} là Đại Lý uỷ quyền chính hãng của
+            Vinfast được phân phối các dòng xe điện tại Hà Nội – Địa chỉ: {{ .Settings.Address}}. Điện thoại hỗ trợ
+            khách hàng: {{ .Settings.Phone}}
+        </div>
+        <!-- <div class="footer-menu">
+            <a href="/">
+                TRANG CHỦ
+            </a>
+            <a href="/bang-gia-xe">
+                BẢNG GIÁ XE
+            </a>
+            <a href="/gioi-thieu">
+                GIỚI THIỆU
+            </a>
+            <a href="/chinh-sach-bao-mat">
+                CHÍNH SÁCH BẢO MẬT
+            </a>
+            <a href="/lien-he">
+                LIÊN HỆ
+            </a>
+        </div> -->
+        <div class="footer-bottom">
+            <div>
+                Copyright © 2026 {{.Settings.SiteName}}
+            </div>
+            <div>
+                {{.Settings.SiteName}}
+            </div>
+        </div>
+    </div>
+</footer>
+<div class="floating-contact">
+
+    <a href="https://zalo.me/{{.Settings.Phone}}" target="_blank" class="zalo-btn">
+
+        <img src="/assets/images/Zalo.png" alt="Zalo">
+    </a>
+
+    <a href="tel:{{.Settings.Phone}}" class="phone-btn">
+
+        📞
+    </a>
+
+</div>
+{{end}}

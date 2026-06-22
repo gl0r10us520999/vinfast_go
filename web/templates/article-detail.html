@@ -1,0 +1,53 @@
+{{define "content"}}
+<section class="article-hero">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="/">
+                Trang chủ
+            </a>
+            <span>/</span>
+            <a href="/tin-tuc">
+                Tin tức
+            </a>
+            <span>/</span>
+            <span>
+                {{.Article.Title}}
+            </span>
+        </div>
+    </div>
+</section>
+<section class="article-page">
+    <div class="container article-layout">
+        <div class="article-main">
+            <img class="article-thumbnail" src="{{.Article.Thumbnail}}" alt="{{.Article.Title}}">
+            <h1 class="article-title">
+                {{.Article.Title}}
+            </h1>
+            <div class="article-meta">
+                {{.Article.CreatedAt.Format "02/01/2006"}}
+            </div>
+            <p class="article-excerpt">
+                {{.Article.Excerpt}}
+            </p>
+            <div class="article-content">
+                {{.Article.ContentHTML}}
+            </div>
+        </div>
+        <aside class="article-sidebar">
+            <h3>
+                Tin mới nhất
+            </h3>
+            {{range .LatestArticles}}
+            <a class="latest-post" href="/tin-tuc/{{.Slug}}">
+                <img src="{{.Thumbnail}}" alt="{{.Title}}">
+                <div>
+                    <h4>
+                        {{.Title}}
+                    </h4>
+                </div>
+            </a>
+            {{end}}
+        </aside>
+    </div>
+</section>
+{{end}}

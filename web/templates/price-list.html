@@ -1,0 +1,76 @@
+{{define "content"}}
+
+<section class="price-page">
+    <div class="container">
+
+        <h1>BẢNG GIÁ XE VINFAST</h1>
+
+        <p class="price-desc">
+            Bảng giá xe kèm thông tin giá bán và ưu đãi các dòng xe VinFast mới nhất.
+        </p>
+
+        <h3>CHƯƠNG TRÌNH KHUYẾN MÃI VÀ ƯU ĐÃI</h3>
+
+        <ul class="price-benefits">
+            <li>Khách hàng mua xe được hỗ trợ lệ phí trước bạ (*).</li>
+            <li>Nhiều phần quà giá trị khác (*).</li>
+        </ul>
+
+        <h3>BẢNG GIÁ XE VINFAST MỚI NHẤT</h3>
+
+        <table class="price-table">
+            <thead>
+                <tr>
+                    <th>CÁC DÒNG XE Ô TÔ VINFAST</th>
+                    <th>GIÁ (VNĐ)</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {{range .PassengerCars}}
+                <tr>
+                    <td>
+                        <a href="/{{.Slug}}">
+                            {{.Name}}
+                        </a>
+                    </td>
+
+                    <td>
+                        {{.FormattedPrice}} VNĐ
+                    </td>
+                </tr>
+                {{end}}
+            </tbody>
+        </table>
+        <table class="price-table">
+            <thead>
+                <tr>
+                    <th>CÁC DÒNG XE DỊCH VỤ VINFAST</th>
+                    <th>GIÁ (VNĐ)</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {{range .ServiceCars}}
+                <tr>
+                    <td>
+                        <a href="/{{.Slug}}">
+                            {{.Name}}
+                        </a>
+                    </td>
+
+                    <td>
+                        {{.FormattedPrice}} VNĐ
+                    </td>
+                </tr>
+                {{end}}
+            </tbody>
+        </table>
+        <p class="price-desc">
+            Lưu ý: Bảng giá chưa bao gồm chính sách khuyến mại, Quý khách liên hệ hotline để nhận thông tin ưu đãi và báo giá lăn bánh xe ô tô VinFast.
+        </p>
+
+    </div>
+</section>
+
+{{end}}

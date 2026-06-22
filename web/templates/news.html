@@ -1,0 +1,40 @@
+{{define "content"}}
+<main>
+    <section class="page-hero">
+        <div class="container">
+            <h1>
+                Tin tức VinFast
+            </h1>
+            <p>
+                Cập nhật tin tức mới nhất từ VinFast
+            </p>
+        </div>
+    </section>
+    <section class="news-page">
+        <div class="container">
+            <div class="news-grid">
+                {{range .Articles}}
+                <article class="news-card">
+                    <a href="/tin-tuc/{{.Slug}}">
+                        <img src="{{.Thumbnail}}" alt="{{.Title}}">
+                    </a>
+                    <div class="news-body">
+                        <h3>
+                            <a href="/tin-tuc/{{.Slug}}">
+                                {{.Title}}
+                            </a>
+                        </h3>
+                        <p>
+                            {{.Excerpt}}
+                        </p>
+                        <a class="news-readmore" href="/tin-tuc/{{.Slug}}">
+                            Xem thêm →
+                        </a>
+                    </div>
+                </article>
+                {{end}}
+            </div>
+        </div>
+    </section>
+</main>
+{{end}}
