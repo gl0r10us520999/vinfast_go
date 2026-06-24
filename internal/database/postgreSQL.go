@@ -7,7 +7,7 @@ import (
 )
 
 func ConnectPostgreSQL() (*sql.DB, error) {
-	connStr := "host=localhost port=5432 user=postgres password=Quan_520999 dbname=vinfast sslmode=disable"
+	connStr := "host=db port=5432 user=postgres password=Quan_520999 dbname=vinfast_go sslmode=disable"
 	db, err := sql.Open("postgres", connStr)
 	if err != nil {
 		return nil, err

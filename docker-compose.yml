@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: vinfast_postgres
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=Quan_520999
+      - POSTGRES_DB=vinfast_go
+    ports:
+      - "5432:5432"
+    restart: always
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  vinfast-app:
+    build: .
+    container_name: vinfast_go_container
+    ports:
+      - "8081:8080"
+    restart: always
+    environment:
+      - APP_ENV=production
+      - JWT_SECRET=vinfast_super_secret_key_2024
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
