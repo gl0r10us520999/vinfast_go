@@ -1,4 +1,4 @@
-# Test CI/CD - Tien Ngoc
+#Test CI/CD
 version: '3.8'
 services:
   db:
